@@ -1,52 +1,19 @@
-# 2026
+# Advent of Code 2026
+### Solved by:
+> R06NV4LDR 04.12.2026
 
-## Day 1
 
-## Day 2
-ro = 1
-ry = 2
-rg = 3
-rb = 4
-rv = 5
-rr = 6
-------
-oy = 1
-og = 2
-ob = 3
-ov = 4
-or = 5
-oo = 6
-------
-yg = 1
-yb = 2
-yv = 3
-yr = 4
-yo = 5
-yy = 6
-------
-gb = 1
-gv = 2
-gr = 3
-go = 4
-gy = 5
-gg = 6
-------
-bv = 1
-br = 2
-bo = 3
-by = 4
-bg = 5
-bb = 6
-------
-vr = 1
-vo = 2
-vy = 3
-vg = 4
-vb = 5
-vv = 6
+- [Day 1](./day1/readme.md)
+- [Day 2](./day2/readme.md)
+- [Day 3](./day3/readme.md)
+- [Day 4](./day4/readme.md)
+- [Day 5](./day5/readme.md)
+- [Day 6](./day6/readme.md)
 
-| Farbe | r | o | y| g|b |b|
-|-|-|-|-|-|-|- |
-| Position
-## Day 3
+**Not existing yet:**
+- [Day 7](./day7/readme.md)
+- [Day 8](./day8/readme.md)
+- [Day 9](./day9/readme.md)
+- [Day 10](./day10/readme.md)
+        
 
