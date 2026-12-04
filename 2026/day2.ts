@@ -5,7 +5,15 @@ In an attempt to distance yourself from the noise, you take a walk and explore s
 
 From a brief conversation, you learn that the robot's job is to follow a long series of colorful waypoints, automatically watering, fertilizing, and weeding as it travels. The Elves are trying to figure out how far the robot's current program will take it.
 
-The waypoints appear in a repeating pattern of six colors: red (r), orange (o), yellow (y), green (g), blue (b), and violet (v). The robot starts at a red waypoint. So, the first few waypoints look like this:
+The waypoints appear in a repeating pattern of six colors:
+    - red (r),
+    - orange (o),
+    - yellow (y),
+    - green (g),
+    - blue (b),
+     - violet (v).
+
+The robot starts at a red waypoint. So, the first few waypoints look like this:
 
 roygbvroygbvroygbvroygbvroygbvroygbvroygbvroygbv...
 The robot has a program (your puzzle input) which tells it which color of waypoint to go to next. The robot always goes to the very next waypoint of the indicated color. So, if the robot were at a red waypoint, an instruction of o would cause it to travel a distance of 1 (to the waypoint directly in front of it), while an instruction of r would cause it to travel a distance of 6 before it found the next red waypoint.
@@ -38,3 +46,51 @@ A robot with program vbgyor would travel a total distance of 30.
 A robot with program vvvvvv would travel a total distance of 35.
 However, the robot's actual program is much longer. Starting at a red waypoint, what distance would the program cause the robot to travel?
 */
+
+
+const program = "ygrvvrygryygggroogvyvygyryvvrygyvorooovggrovvyggyooggyvygrygyryoyygryryrygogrorygyrgygogvrggrogyyvgorggoggrryrrgrgyyrrogyrygryyvyyrygvoroyyrrygryyooyrygyyryoyvgyyrvgvrygggvyoggvgyogrvgyyvvgoygyggvrgvvrryyyggyryvyvovyggroyryyyogrryygygyrgyyvgvggggrvyorrrvyyygoryrgogyyyrryyoyoyvryoyooyrgyoorrggyggyyoggyoggogvyggrgoovyygyrygoygygyvvrgrrvrgrgrvgvyoyygrogovryygoygygvyggggrvyrgrgggyyryryyyyryvygrgrrorgoyyrorvgygggoryyoyrryrggyvoggrrgyyoyggoyyyyorrgoygoogyryrvryvggygrgrrggyyrrgorygrgyyyyvyvrryrogyvgrvvryggvgyogryyvoggvyyryrgorrorryrgrrgvygorrrvyrgyyoyyogyyoggvyvgrgoovrryrrrroyoygyygvvgrvyorrgvgyvyvgyrrrryrgyogyogyoyryvyoyvyryyggorryrrvygyvyyygroygrvggyrrgyvyyrrrgvrrggyyvggvgrorrryorvrgrgyvryoorygoygoyyrvvgryyyryyryggvvvrrvgogyryorogrgrrrrryoy gy yy r rg rr y y v r y g v g r v v r y g g v g y o g r y y v o g g v y y r y r g o r r o r r y r g y v o g g r r g y y o y g g o y y y o r r g o y g o o d e n t i f i e d
+const routeValue = {ro:1, ry:2, rg:3, rb:4, rv:5, rr:6}
+/*
+    ro = 1
+    ry = 2
+    rg = 3
+    rb = 4
+    rv = 5
+    rr = 6
+    ------
+    oy = 1
+    og = 2
+    ob = 3
+    ov = 4
+    or = 5
+    oo = 6
+    ------
+    yg = 1
+    yb = 2
+    yv = 3
+    yr = 4
+    yo = 5
+    yy = 6
+    ------
+    gb = 1
+    gv = 2
+    gr = 3
+    go = 4
+    gy = 5
+    gg = 6
+    ------
+    bv = 1
+    br = 2
+    bo = 3
+    by = 4
+    bg = 5
+    bb = 6
+    ------
+    vr = 1
+    vo = 2
+    vy = 3
+    vg = 4
+    vb = 5
+    vv = 6
+
+ */
