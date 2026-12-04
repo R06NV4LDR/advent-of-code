@@ -48,49 +48,49 @@ However, the robot's actual program is much longer. Starting at a red waypoint, 
 */
 
 
-const program = "ygrvvrygryygggroogvyvygyryvvrygyvorooovggrovvyggyooggyvygrygyryoyygryryrygogrorygyrgygogvrggrogyyvgorggoggrryrrgrgyyrrogyrygryyvyyrygvoroyyrrygryyooyrygyyryoyvgyyrvgvrygggvyoggvgyogrvgyyvvgoygyggvrgvvrryyyggyryvyvovyggroyryyyogrryygygyrgyyvgvggggrvyorrrvyyygoryrgogyyyrryyoyoyvryoyooyrgyoorrggyggyyoggyoggogvyggrgoovyygyrygoygygyvvrgrrvrgrgrvgvyoyygrogovryygoygygvyggggrvyrgrgggyyryryyyyryvygrgrrorgoyyrorvgygggoryyoyrryrggyvoggrrgyyoyggoyyyyorrgoygoogyryrvryvggygrgrrggyyrrgorygrgyyyyvyvrryrogyvgrvvryggvgyogryyvoggvyyryrgorrorryrgrrgvygorrrvyrgyyoyyogyyoggvyvgrgoovrryrrrroyoygyygvvgrvyorrgvgyvyvgyrrrryrgyogyogyoyryvyoyvyryyggorryrrvygyvyyygroygrvggyrrgyvyyrrrgvrrggyyvggvgrorrryorvrgrgyvryoorygoygoyyrvvgryyyryyryggvvvrrvgogyryorogrgrrrrryoy gy yy r rg rr y y v r y g v g r v v r y g g v g y o g r y y v o g g v y y r y r g o r r o r r y r g y v o g g r r g y y o y g g o y y y o r r g o y g o o d e n t i f i e d
-const routeValue = {ro:1, ry:2, rg:3, rb:4, rv:5, rr:6}
-/*
-    ro = 1
-    ry = 2
-    rg = 3
-    rb = 4
-    rv = 5
-    rr = 6
-    ------
-    oy = 1
-    og = 2
-    ob = 3
-    ov = 4
-    or = 5
-    oo = 6
-    ------
-    yg = 1
-    yb = 2
-    yv = 3
-    yr = 4
-    yo = 5
-    yy = 6
-    ------
-    gb = 1
-    gv = 2
-    gr = 3
-    go = 4
-    gy = 5
-    gg = 6
-    ------
-    bv = 1
-    br = 2
-    bo = 3
-    by = 4
-    bg = 5
-    bb = 6
-    ------
-    vr = 1
-    vo = 2
-    vy = 3
-    vg = 4
-    vb = 5
-    vv = 6
-
- */
+const program = "ygrvvrygryygggroogvyvygyryvvrygyvorooovggrovvyggyooggyvygrygyryoyygryryrygogrorygyrgygogvrggrogyyvgorggoggrryrrgrgyyrrogyrygryyvyyrygvoroyyrrygryyooyrygyyryoyvgyyrvgvrygggvyoggvgyogrvgyyvvgoygyggvrgvvrryyyggyryvyvovyggroyryyyogrryygygyrgyyvgvggggrvyorrrvyyygoryrgogyyyrryyoyoyvryoyooyrgyoorrggyggyyoggyoggogvyggrgoovyygyrygoygygyvvrgrrvrgrgrvgvyoyygrogovryygoygygvyggggrvyrgrgggyyryryyyyryvygrgrrorgoyyrorvgygggoryyoyrryrggyvoggrrgyyoyggoyyyyorrgoygoogyryrvryvggygrgrrggyyrrgorygrgyyyyvyvrryrogyvgrvvryggvgyogryyvoggvyyryrgorrorryrgrrgvygorrrvyrgyyoyyogyyoggvyvgrgoovrryrrrroyoygyygvvgrvyorrgvgyvyvgyrrrryrgyogyogyoyryvyoyvyryyggorryrrvygyvyyygroygrvggyrrgyvyyrrrgvrrggyyvggvgrorrryorvrgrgyvryoorygoygoyyrvvgryyyryyryggvvvrrvgogyryorogrgrrrrryoygyyyrrgrryyyvvgvrorgyvgyvyogryryyrvgyyrgyovygyvrgryggggyggyyrgggggoyyyygrrgryryyyvryorygyvvgrgrgvgogyygyvyryryyogggryyrrygygyygvgrryvorryoygyooryorrrgoyyyvoyyvgvryygrygvoygvyryyvyygggyvoorgogygyrorvvrrrryryggyyogrvvr"
+const routeValue: Record<string, number> = {
+    ro: 1,
+    ry: 2,
+    rg: 3,
+    rb: 4,
+    rv: 5,
+    rr: 6,
+    oy: 1,
+    og: 2,
+    ob: 3,
+    ov: 4,
+    or: 5,
+    oo: 6,
+    yg: 1,
+    yb: 2,
+    yv: 3,
+    yr: 4,
+    yo: 5,
+    yy: 6,
+    gb: 1,
+    gv: 2,
+    gr: 3,
+    go: 4,
+    gy: 5,
+    gg: 6,
+    bv: 1,
+    br: 2,
+    bo: 3,
+    by: 4,
+    bg: 5,
+    bb: 6,
+    vr: 1,
+    vo: 2,
+    vy: 3,
+    vg: 4,
+    vb: 5,
+    vv: 6
+}
+let totalDistance = 0;
+let robotLocation = "r";
+for (const element of program) {
+    totalDistance += routeValue[robotLocation + element];
+    robotLocation = element;
+}
+console.log(totalDistance);
