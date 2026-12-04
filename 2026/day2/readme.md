@@ -74,7 +74,7 @@ The program roygbvroygbvroygbv could be rearranged for a total distance of 103.
 Use the Elves' trick to rearrange the instructions in the program. Starting at a red waypoint, what distance would the rearranged program cause the robot to travel?
 
 ## 7 Thinking Steps
-## Day 2
+
 ro = 1
 ry = 2
 rg = 3
