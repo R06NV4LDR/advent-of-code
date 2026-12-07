@@ -61,26 +61,32 @@ These maps each contain two squares:
 #.#.#
 ```
 
+```
+#...#..
+.......
+..#...#
+.......
+#...#..
+.......
+..#...#
+```
 
-#...#..
-.......
-..#...#
-.......
-#...#..
-.......
-..#...#
+```
 .##..
 .##.#
 .....
 #.##.
 ..##.
-This map contains 5 squares (four small and one large):
+```
 
+This map contains `5` squares (four small and one large):
+```
 #.#.#
 .....
 #.#.#
 .....
 #.#.#
+```
 This map contains `30` squares:
 
 ```
