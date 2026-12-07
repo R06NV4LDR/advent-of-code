@@ -1,7 +1,8 @@
 # Default ignored files
-/.idea/
+.idea/
 /shelf/
 /workspace.xml
+vcs.xml
 # Markdown personal settings
 /markdown.xml
 # Editor-based HTTP Client requests
