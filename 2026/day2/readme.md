@@ -1,5 +1,9 @@
 # --- Day 2: Fulminating Farmland ---
 
+- [Task](#task)
+- [Part Two](#part-two)
+- [7 Thinking Steps](#7-thinking-steps)
+
 ## Task
 
 You ride the train to its first stop: a large farm surrounded by fields. The Elves explain that you're not actually here for anything the farm grows; apparently, this farm also collects **thunder** from passing storms. This explains the surprisingly rumbly crates being loaded onto the train.
