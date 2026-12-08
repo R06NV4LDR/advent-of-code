@@ -10,7 +10,7 @@ function countCornerSquares(grid) {
             if (grid[r][c] === "#") points.push([r, c]);
         }
     }
-    console.log(points);
+    //console.log(points);
 
     let count = 0;
 
@@ -22,11 +22,10 @@ function countCornerSquares(grid) {
             }
         }
 
-        console.log([r, c]);
+      //  console.log([r, c]);
     }
     return count;
 }
-
 // console.log("Task 1, First: " +countCornerSquares(examples.task.one.first));
 // console.log("Task 1, Second: " +countCornerSquares(examples.task.one.second));
 // console.log("Task 1, Third: " +countCornerSquares(examples.task.one.third));
@@ -38,7 +37,6 @@ function countCornerSquares(grid) {
 // console.log("Task 2, Fourth: " +countCornerSquares(examples.task.two.fourth));
 //
 // console.log("Five Squares: " +countCornerSquares(examples.task.five.first));
+
 // console.log("Thirty Squares: " +countCornerSquares(examples.task.thirty.first));
-
 console.log(countCornerSquares(examples.task.input));
-
