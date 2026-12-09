@@ -1,5 +1,7 @@
 # --- Day 3: Foggy Forest ---
-
+- [Task](#task)
+- [Part Two](#part-two)
+- [7 Thinking Steps](#7-thinking-steps)
 ## Task
 
 The train comes to a stop in a large, misty forest. The Elves are here for petrichor, and they need the highest quality petrichor possible. The best petrichor comes from natural forests, but the Elves are having trouble remembering whether this part of the forest is natural or artificial.
@@ -184,3 +186,5 @@ This map contains `196` squares:
 ```
 
 Analyze your map again. Allowing for rotated squares, how many squares does the map contain?
+
+## 7 Thinking Steps
