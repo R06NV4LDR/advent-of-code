@@ -152,9 +152,15 @@ Position Factor
 |1
 ```
 
-```
+| Richtung | Symbole, die dorthin verbinden |
+| :--- | :--- |
+| oben | \|, L, J |
+| unten | \|, F, 7 |
+| links | -, 7, J |
+| rechts | -, F, L |
 
-Object for the different tiles a mainboard can hold, including the damaged traces and obstructions. Each printable value holds its representing symbol and the basetime for printing the
+```js
+// Object for the different tiles a mainboard can hold, including the damaged traces and obstructions. Each printable value holds its representing symbol and the basetime for printing the board
 export const tiles = {
     obstruction: {
         symbol: "#",
@@ -195,8 +201,7 @@ F-7
 L-J
 ```
 
-> ![Note]
-> $$BaseTime * (1 + PFx + PFy )$$
+$$BaseTime * (1 + PFx + PFy )$$
 
 ---
 
@@ -217,6 +222,6 @@ $$
 
 ### Parts
 
-mainboardFixer -> repair the missing traces of a mainboard
-findPosition -> look up the position of a certain trace on the board
-printTimeFactor -> takes the position of a trace with its basetime to return the total printtime
+- mainboardFixer -> repair the missing traces of a mainboard
+- findPosition -> look up the position of a certain trace on the board
+- printTimeFactor -> takes the position of a trace with its basetime to return the total printtime
