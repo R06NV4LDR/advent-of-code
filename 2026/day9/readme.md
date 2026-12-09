@@ -20,10 +20,10 @@ The mainboard uses an unusual design; everything is aligned to a grid. Each posi
 - `|` is a **vertical trace**. It connects to the tiles above and below it.
 - `-` is a **horizontal trace**. It connects to its left and right.
 - The last four types of tiles are all **corner-shaped traces**:
-    - `F` connects to the tile **below** it and the tile to the **right**.
-    - `7` connects to the tile **below** it and the tile to the **left**.
-    - `?` connects to the tile **above** it and the tile to the **right**.
-    - `J` connects to the tile **above** it and the tile to the **left**.
+  - `F` connects to the tile **below** it and the tile to the **right**.
+  - `7` connects to the tile **below** it and the tile to the **left**.
+  - `?` connects to the tile **above** it and the tile to the **right**.
+  - `J` connects to the tile **above** it and the tile to the **left**.
 
 Every tile on this side of the mainboard is supposed to be either an obstruction or a trace; you just need to figure out what the damaged traces are supposed to be. Fortunately, if you can figure out the traces, the ice cream parlor has a PCB printer you can use to make a replacement mainboard.
 
@@ -41,6 +41,7 @@ L..7..
 ```
 
 This mainboard has many damaged traces, but there are a few damaged traces that could only possibly be a single shape. For instance, the top left corner must be an F shape, since there is no trace above it or to its left:
+
 ```
 F..#..
 ......
@@ -49,7 +50,9 @@ L..7..
 ......
 ...#..
 ```
+
 Similarly, the damaged trace just left of the topmost obstruction must be a 7 shape, since it can't connect to anything above it, nor can it connect to an obstruction:
+
 ```
 F.7#..
 ......
@@ -58,6 +61,7 @@ L..7..
 ......
 ...#..
 ```
+
 Now, there is enough information to deduce the shape of the trace between those two: it must be a - shape, since there are already two adjacent traces connecting to it:
 
 ```
@@ -68,7 +72,9 @@ L..7..
 ......
 ...#..
 ```
+
 Continuing in this way, deduce the shape of as many of the damaged traces as you can. In this example, you would end up with this:
+
 ```
 F-7#F7
 L.....
@@ -77,6 +83,7 @@ L..7..
 F.....
 L-J#LJ
 ```
+
 The Elves are worried about how long the new mainboard will take to print. Each trace requires a different number of microseconds to print:
 
 - `|` takes `2` microseconds to print.
@@ -88,11 +95,12 @@ The Elves are worried about how long the new mainboard will take to print. Each 
 
 However, these are only the **base** print times; to find the actual print time of a tile, you need to multiply the base print time by the tile's position factor. The **position factor** starts at 1; it goes up by 1 for each tile between this tile and the top edge of the board, and it goes up by 1000 for each tile between this tile and the left edge of the board.
 
-So, the print time of a tile in the top-left corner would be multiplied by a position factor of 1 (1 + 0 + 0), whereas the print time of a tile in the bottom-right corner of a board which is 26 tiles tall and 3 tiles wide would be multiplied by a position factor of 2026 (1 + 25 + 2000). (If that bottom-right tile were a J shape, it would take a total of 26338 microseconds (13 * 2026) to print that one trace.)
+So, the print time of a tile in the top-left corner would be multiplied by a position factor of 1 (1 + 0 + 0), whereas the print time of a tile in the bottom-right corner of a board which is 26 tiles tall and 3 tiles wide would be multiplied by a position factor of 2026 (1 + 25 + 2000). (If that bottom-right tile were a J shape, it would take a total of 26338 microseconds (13 \* 2026) to print that one trace.)
 
 You can estimate how long the new mainboard will take to print by adding up the print time of all of the traces you know about so far. (Don't add any time for obstructions or for damaged traces that you can't deduce the shape of.) In the above example, **counting the undamaged traces and the traces that you can deduce must be a specific shape**, the total print time would be **`290521`** microseconds.
 
 This tiny mainboard would take **`50104`** microseconds to print:
+
 ```
 F-7
 |#|
@@ -101,6 +109,7 @@ L-J
 
 This larger mainboard has a lot of damaged traces:
 
+```
 ..........
 .|.F..|...
 ..|....-..
@@ -111,8 +120,11 @@ L...#...-.
 |.........
 ..||..-.-.
 ..........
+```
+
 After deducing the shapes of as many traces as possible, this resulting mainboard would take 1853455 microseconds to print:
 
+```
 F7F-.....7
 |||F..|L..
 ..||FJL-..
@@ -123,9 +135,9 @@ F..JF-.F7|
 |||F...JLJ
 ||||..---7
 LJLJL----J
+```
+
 Deduce the shapes of as many damaged traces as you can on the soft serve machine's mainboard. How many microseconds would it take to print a partially-repaired mainboard with as many traces as you can deduce?
-
-
 
 ## Part Two
 
@@ -142,7 +154,7 @@ Position Factor
 
 ```
 
-Object for the different tiles a mainboard can hold, including the damaged traces and obstructions. Each printable value holds its representing symbol and the basetime for printing the 
+Object for the different tiles a mainboard can hold, including the damaged traces and obstructions. Each printable value holds its representing symbol and the basetime for printing the
 export const tiles = {
     obstruction: {
         symbol: "#",
@@ -182,20 +194,26 @@ F-7
 |#|
 L-J
 ```
+
 > ![Note]
 > $$BaseTime * (1 + PFx + PFy )$$
 
 ---
 
 $$
-F = (1 + 5 +    0)  *  5 = 30 \\
-- = (1 + 3 + 1000)  *  3 = 25000 \\
-7 = (1 + 5 + 2000)  *  7 = 10030\\
-| = (1 + 5 +    0)  *  2 =    30  \\
-| = (1 + 5 + 2000)  *  2 = 10030  \\
-L = (1 + 5 +    0)  * 11 =    30\\
-- = (1 + 5 + 1000)  *  5 =  5030 \\
-J = (1 + 5 + 2000)  *  5 = 10030  $$
+\begin{array}{r l r}
+F &=& (1 + 0 +    0)  *  5 &=&     5 \\
+- &=& (1 + 0 + 1000)  *  3 &=& 25000 \\
+7 &=& (1 + 0 + 2000)  *  7 &=& 10030\\
+| &=& (1 + 1 +    0)  *  2 &=&    30  \\
+| &=& (1 + 1 + 2000)  *  2 &=& 10030  \\
+L &=& (1 + 2 +    0)  * 11 &=&    30\\
+- &=& (1 + 2 + 1000)  *  5 &=&  5030 \\
+J &=& (1 + 2 + 2000)  *  5 &=& 10030 \\
+\hline
+& &                        &=& 60210
+\end{array}
+$$
 
 ### Parts
 
