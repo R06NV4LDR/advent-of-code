@@ -9,38 +9,30 @@ const directions = {
   "|": ["up", "down"],
 };
 
-
 function repairBoard(grid) {
-    //  const obstruction = [];
-    //  const damaged = [];
-    //  const vertical = [];
-    //  const horizontal = [];
-    //  const f_traces = [];
-    //  const seven_traces = [];
-    //  const l_traces = [];
-    //  const j_traces = [];
-    
-    const rows = grid.length;
-    const cols = grid[0].length;
-    
-    let up = [];
-    
-    for (let r = 0; r < rows; r++) {
-        for (let c = 0; c < cols; c++) {
-            if (grid[r]?.[c] === ".") {
-                const up = classifyNeighbor(grid[r - 1]?.[c], ["|", "F", "7"]);
-                const down = classifyNeighbor(grid[r + 1]?.[c], ["|", "L", "J"]);
-                const left = classifyNeighbor(grid[r]?.[c - 1], ["-", "F", "L"]);
-                const right = classifyNeighbor(grid[r]?.[c + 1], ["-", "J", "7"]);
-                const states = {
-                  up: up,
-                  down: down,
-                  left: left,
-                  right: right,
-                };
-            }
-    }
+  const rows = grid.length;
+  const cols = grid[0].length;
 
+  let up = [];
+
+  for (let r = 0; r < rows; r++) {
+    for (let c = 0; c < cols; c++) {
+      if (grid[r]?.[c] === ".") {
+        const up = classifyNeighbor(grid[r - 1]?.[c], ["|", "F", "7"]);
+        const down = classifyNeighbor(grid[r + 1]?.[c], ["|", "L", "J"]);
+        const left = classifyNeighbor(grid[r]?.[c - 1], ["-", "F", "L"]);
+        const right = classifyNeighbor(grid[r]?.[c + 1], ["-", "J", "7"]);
+        const states = {
+          up: up,
+          down: down,
+          left: left,
+          right: right,
+        };
+        if (r === 0 && c === 0) {
+          console.log(states);
+        }
+      }
+    }
   }
   // console.log("Obstructions (#): " + obstruction);
   // console.log("Damaged (.): " + damaged);
@@ -67,7 +59,7 @@ function classifyNeighbor(neighbor, pointsToMe) {
 }
 
 const board = ["F-7", "|#|", "L-J"];
-// console.log(repairBoard(board));
+console.log(repairBoard(examples.task.one.first));
 // console.log(repairBoard(examples.task.one.first));
 
 // Tests
