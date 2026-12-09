@@ -176,3 +176,29 @@ export const tiles = {
         },
 }
 ```
+
+```
+F-7
+|#|
+L-J
+```
+> ![Note]
+> $$BaseTime * (1 + PFx + PFy )$$
+
+---
+
+$$
+F = (1 + 5 +    0)  *  5 = 30 \\
+- = (1 + 3 + 1000)  *  3 = 25000 \\
+7 = (1 + 5 + 2000)  *  7 = 10030\\
+| = (1 + 5 +    0)  *  2 =    30  \\
+| = (1 + 5 + 2000)  *  2 = 10030  \\
+L = (1 + 5 +    0)  * 11 =    30\\
+- = (1 + 5 + 1000)  *  5 =  5030 \\
+J = (1 + 5 + 2000)  *  5 = 10030  $$
+
+### Parts
+
+mainboardFixer -> repair the missing traces of a mainboard
+findPosition -> look up the position of a certain trace on the board
+printTimeFactor -> takes the position of a trace with its basetime to return the total printtime
