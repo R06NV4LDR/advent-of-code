@@ -2,7 +2,7 @@
 
 // --- Day 8 - Part Two---
 
-const seed = "abcde";
+const seed = "krtmwjgn";
 const sequence = seed.split("");
 
 for (let i = 1; i < 128; i++) {
@@ -14,7 +14,7 @@ for (let i = 1; i < 128; i++) {
 }
 
 //console.log(sequence);
-let p = 59;
+let p = 100000000000000;
 
 
 function letterAt(seed: string, p: number) {
@@ -42,5 +42,15 @@ function letterAt(seed: string, p: number) {
     return seed[p];
 }
 
-console.log(letterAt("abcde", 59));
-console.log(letterAt("krtmwjgn", 71));
+let start = p + 1268;
+let pwLength = 16;
+let pwString = "";
+
+for (let i = start -1; i < start -1 + pwLength;i++ ) {
+    pwString += letterAt(seed, i );
+}
+console.log(pwString);
+
+// console.log(letterAt("abcde", 59));
+// console.log(letterAt("krtmwjgn", 71));
+// console.log(letterAt("12345678", 71));
