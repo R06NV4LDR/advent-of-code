@@ -153,14 +153,15 @@ Position Factor
 ```
 
 | Richtung | Symbole, die dorthin verbinden |
-| :--- | :--- |
-| oben | \|, L, J |
-| unten | \|, F, 7 |
-| links | -, 7, J |
-| rechts | -, F, L |
+| :------- | :----------------------------- |
+| oben     | \|, L, J                       |
+| unten    | \|, F, 7                       |
+| links    | -, 7, J                        |
+| rechts   | -, F, L                        |
 
 ```js
 // Object for the different tiles a mainboard can hold, including the damaged traces and obstructions. Each printable value holds its representing symbol and the basetime for printing the board
+
 export const tiles = {
     obstruction: {
         symbol: "#",
@@ -219,6 +220,13 @@ J & = & (1 + 2 + 2000) \times 13 & = & 26039 \\
   &   &                          & = & 50104
 \end{array}
 $$
+
+| Richtung | Nachbar           | pointsToMe (zeigt in Gegenrichtung) |
+| -------- | ----------------- | ----------------------------------- |
+| oben     | `grid[r-1]?.[c]`  | \|,F, 7 (zeigen nach **unten**)     |
+| unten    | `grid[r+1]?.[c]` | \|,L, J (zeigen nach **oben**)      |
+| links    | `grid[r]?.[c-1]`  | -,F, L (zeigen nach **rechts**)     |
+| rechts   | `grid[r]?.[c+1]`  | -,J, 7 (zeigen nach **links**)      |
 
 ### Parts
 
