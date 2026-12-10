@@ -41,7 +41,6 @@ export const examples = {
                     "F.....",
                     "L-J#LJ"
                 ],
-
         },
         two: {
             first:
