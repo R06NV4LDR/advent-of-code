@@ -143,6 +143,8 @@ Deduce the shapes of as many damaged traces as you can on the soft serve machine
 
 ## 7 Thinking Steps
 
+### Task
+
 ```
 Position Factor
 ------------
@@ -233,3 +235,6 @@ $$
 - mainboardFixer -> repair the missing traces of a mainboard
 - findPosition -> look up the position of a certain trace on the board
 - printTimeFactor -> takes the position of a trace with its basetime to return the total printtime
+
+
+### Part Two
