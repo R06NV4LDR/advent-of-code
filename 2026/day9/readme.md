@@ -210,7 +210,6 @@ $$BaseTime * (1 + PFx + PFy )$$
 ---
 
 ```math
-$$
 \begin{array}{r c l c r}
 F & = & (1 + 0 +    0) \times  5 & = &    5 \\
 - & = & (1 + 0 + 1000) \times  3 & = &  3003 \\
@@ -223,7 +222,6 @@ J & = & (1 + 2 + 2000) \times 13 & = & 26039 \\
 \hline
   &   &                          & = & 50104
 \end{array}
-$$
 ```
 
 | Richtung | Nachbar           | pointsToMe (zeigt in Gegenrichtung) |
