@@ -1,7 +1,9 @@
 # --- Day 4: Perilous Pier ---
 
 - [Task](#task)
+  - [Solution](./day4.ts)
 - [Part Two](#part-two)
+  - [Solution](./part2.ts)
 - [7 Thinking Steps](#7-thinking-steps)
 - 
 ## Task
