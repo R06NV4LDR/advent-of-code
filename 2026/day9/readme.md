@@ -1,6 +1,7 @@
 # Day 9
 
 - [Task](#task)
+  - [Solution](./day9.js)
 - [Part Two](#part-two)
 - [7 Thinking Steps](#7-thinking-steps)
 
