@@ -81,4 +81,11 @@ For each region, determine the minimum number of instructions required to move e
 
 ## 7 Thinking Steps
 
+### Observations
+- The border consisting of `#` is unpassable
+- Robots can only move on `.` and onto `S`
+- A field can only be occupied by a single robot at a time
+
+To find the shortest path for each robot we need to evaluate the Delta between its current location and the shelter. After that we need to evaluate the shortest path from start to end (using **only passable fields** with the **fewest instructions**)
+
 
