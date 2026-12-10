@@ -1,4 +1,5 @@
 import {examples} from "./examples.js";
+import {tiles} from "./tiles.js";
 
 const directions = {
     F: ["right", "down"],
@@ -16,7 +17,7 @@ function repairBoard(grid) {
         grid[r] = grid[r].split("");
 
     }
-    console.log(grid[0]);
+    //console.log(grid[0]);
 
     let up = [];
     let changed = true;
@@ -71,9 +72,9 @@ function repairBoard(grid) {
             }
         }
     } while (changed);
-    console.log(grid);
+    return grid;
 
-
+    //console.log(grid);
 // console.log("Obstructions (#): " + obstruction);
 // console.log("Damaged (.): " + damaged);
 // console.log("Vertical (|): " + vertical);
@@ -82,6 +83,21 @@ function repairBoard(grid) {
 // console.log("7_Traces (7): " + seven_traces);
 // console.log("J_Traces (J): " + j_traces);
 // console.log("L_Traces (L): " + l_traces);
+}
+
+function calculatePrintTime(grid) {
+    let time = 0;
+    for (let r = 0; r < grid.length; r++) {
+        for (let c = 0; c < grid[r].length; c++) {
+            if (grid[r][c] !== tiles.obstruction.symbol && grid[r][c] !== tiles.damaged.symbol) {
+                const tile = Object.values(tiles).find((t) => {
+                  return t.symbol == grid[r][c];
+                });
+                time += tile.basetime * ((1 + r) + (1000 * c));
+            }
+        }
+    }
+    return time;
 }
 
 function classifyNeighbor(neighbor, pointsToMe) {
@@ -99,7 +115,7 @@ function classifyNeighbor(neighbor, pointsToMe) {
 }
 
 const board = ["F-7", "|#|", "L-J"];
-console.log(repairBoard(examples.task.one.first));
+console.log(calculatePrintTime(repairBoard(examples.task.input)));
 
 
 // Tests
